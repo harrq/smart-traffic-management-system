@@ -1,10 +1,9 @@
 from src.vehicle_detection import detect_vehicles
 from src.vehicle_counting import count_vehicles
-
-
+from src.signal_controller import allocate_signal
+from src.congestion_analysis import analyze_congestion
 def main():
 
-    image_path = "data/images/road1.jpg"
     roads = {
         "road1": "data/images/road1.png",
         "road2": "data/images/road2.png",
@@ -25,8 +24,7 @@ def main():
         traffic_data[road] = total
 
         # Step 3: Display results
-        print("\n--- ROAD 1 TRAFFIC ANALYSIS ---")
-
+        print(f"\n--- {road.upper()} TRAFFIC ANALYSIS ---")
         print("Bicycles:", category_count["bicycle"])
         print("Cars:", category_count["car"])
         print("Motorcycles:", category_count["motorcycle"])
@@ -40,6 +38,26 @@ def main():
 
     print("\n--- COMPLETE TRAFFIC DATA ---")
     print(traffic_data)
+
+
+    congested_road, max_vehicles=analyze_congestion(traffic_data)
+
+    
+    print("\n--- CONGESTION ANALYSIS ---")
+    if congested_road is None:
+        print("No vehicles detected.")
+    else:
+        print("Most congested road:", congested_road)
+        print("Maximum vehicles:", max_vehicles)
+
+
+
+    signals = allocate_signal(traffic_data, congested_road)
+    print("\n--- TRAFFIC SIGNAL STATUS ---")
+
+    for road, signal in signals.items():
+     print(f"{road.upper()}: {signal}")
+    
 
 
 if __name__ == "__main__":
