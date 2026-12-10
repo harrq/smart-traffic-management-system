@@ -1,4 +1,4 @@
-art Traffic Management System (STMS)
+Smart Traffic Management System (STMS)
 An AI-powered, image-based traffic signal simulation that uses computer vision to detect vehicles, compare traffic across four roads and allocate green signal durations automatically.
 
 The web application combines YOLO11 Nano, OpenCV, FastAPI, and a responsive HTML, CSS and JavaScript dashboard. Users upload four traffic images, view annotated detections and watch a complete signal cycle with countdowns.
