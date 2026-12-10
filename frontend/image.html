@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STMS | Smart Traffic Management</title>
+
+
+        <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+     <div>
+        <h1>STMS</h1>
+        <p>AI-Powered Smart Traffic Management</p>
+    </div>
+
+    <nav class="dashboard-nav">
+
+        <a href="/">Home</a>
+
+        <a href="/image">Dashboard</a>
+
+        <a href="/#about">About</a>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <h2>Traffic Control Dashboard</h2>
+
+    <p class="subtitle">
+        Upload four road images to detect vehicles,
+        analyze congestion and automatically manage
+        traffic signals.
+    </p>
+
+    <!-- Overall statistics -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <span>Total Vehicles</span>
+            <h2 id="totalVehicles">0</h2>
+        </div>
+
+        <div class="stat">
+            <span>Active Road</span>
+            <h2 id="activeRoad">--</h2>
+        </div>
+
+        <div class="stat">
+            <span>Current Signal</span>
+            <h2 id="currentPhase">RED</h2>
+        </div>
+
+        <div class="stat">
+            <span>Remaining Time</span>
+            <h2 id="remainingTime">0s</h2>
+        </div>
+
+    </section>
+
+    <!-- Image upload form -->
+
+    <form id="uploadForm">
+
+        <div class="dashboard" id="dashboard"></div>
+
+        <section class="controls">
+
+            <button type="submit"
+                    id="startButton"
+                    class="start">
+                Start Simulation
+            </button>
+
+            <button type="button"
+                    id="stopButton"
+                    class="stop"
+                    disabled>
+                Stop
+            </button>
+
+            <button type="button"
+                    class="reset"
+                    onclick="location.reload()">
+                Reset
+            </button>
+
+            <p id="status">
+                Waiting for four road images
+            </p>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+        </section>
+
+    </form>
+
+    <!-- Current signal sequence -->
+
+    <section class="sequence-panel">
+
+        <h3>Signal Allocation Sequence</h3>
+
+        <div id="sequence">
+            <span class="subtitle">
+                Sequence will appear after analysis.
+            </span>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Smart Traffic Management System |
+    AI & Computer Vision Project
+</footer>
+
+ <script src="/static/js/script.js"></script>
+
+</body>
+</html>

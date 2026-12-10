@@ -4,9 +4,11 @@ import cv2
 import numpy as np
 import base64
 import threading
-
+from fastapi.staticfiles import StaticFiles
+from src.image_simulation import build_signal_schedule
 from fastapi import UploadFile, File, HTTPException
-
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 from src.vehicle_detection import detect_vehicles
 from src.vehicle_counting import count_vehicles
@@ -39,10 +41,10 @@ class TrafficData(BaseModel):
 @app.get("/")
 def home():
 
-    return {
-        "message": "Smart Traffic Management System API",
-        "status": "Running"
-    }
+    return FileResponse(
+        BASE_DIR / "frontend" / "index.html",
+        media_type="text/html"
+    )
 
 
 @app.get("/health")
@@ -199,5 +201,22 @@ def analyze_images(
         "selected_road": selected_road,
         "signals": signals,
         "green_time": green_time,
-        "roads": results
+        "roads": results,
+        "schedule": build_signal_schedule(traffic_data)
     }
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "frontend"),
+    name="static"
+)
+
+
+@app.get("/image")
+def image_page():
+
+    return FileResponse(
+        BASE_DIR / "frontend" / "image.html",
+        media_type="text/html"
+    )

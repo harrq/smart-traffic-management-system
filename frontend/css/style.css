@@ -1,0 +1,389 @@
+
+ *{
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #0b1120;
+            --card: #151f30;
+            --border: #29364a;
+            --green: #34d399;
+            --red: #fb7185;
+            --yellow: #facc15;
+            --muted: #94a3b8;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111827;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--green);
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            color: var(--muted);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .stat, .road, .controls, .sequence-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .stat h2 {
+            margin: 12px 0 0;
+            font-size: 30px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .road {
+            transition: border-color 0.3s;
+            min-width: 0;
+        }
+
+        .road.active {
+            border-color: var(--green);
+            box-shadow: 0 0 18px #34d39922;
+        }
+
+        .road-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .road-header h2 {
+            font-size: 19px;
+        }
+
+        .preview {
+            position: relative;
+            margin: 15px 0;
+            background: #0b1120;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            display: grid;
+            place-items: center;
+        }
+
+        .preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .placeholder {
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .traffic-light {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: #080b10;
+            padding: 8px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .light {
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: #303640;
+        }
+
+        .light.red.on {
+            background: #ff4141;
+            box-shadow: 0 0 12px #ff4141;
+        }
+
+        .light.yellow.on {
+            background: #facc15;
+            box-shadow: 0 0 12px #facc15;
+        }
+
+        .light.green.on {
+            background: #22c55e;
+            box-shadow: 0 0 12px #22c55e;
+        }
+
+        .signal {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .road-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .road-stats div {
+            background: #0b1120;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .road-stats small {
+            color: var(--muted);
+        }
+
+        .road-stats h2 {
+            margin: 8px 0 0;
+        }
+
+        .categories {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px dashed #475569;
+            border-radius: 8px;
+            color: #cbd5e1;
+        }
+
+        input::file-selector-button {
+            background: #263449;
+            color: white;
+            border: 0;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .controls, .sequence-panel {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 13px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .start {
+            background: #059669;
+        }
+
+        .stop {
+            background: #dc2626;
+        }
+
+        .reset {
+            background: #334155;
+        }
+
+        #status {
+            color: var(--green);
+            font-size: 18px;
+        }
+
+        .progress {
+            height: 8px;
+            background: #263449;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            transition: width 0.2s;
+        }
+
+        #sequence {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .sequence-item {
+            padding: 12px;
+            border-radius: 8px;
+            background: #263449;
+        }
+
+        .sequence-item.current {
+            background: #065f46;
+        }
+
+        .sequence-item.completed {
+            color: var(--green);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+
+.analytics-panel {
+    margin-top: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.chart-label {
+    color: #cbd5e1;
+    text-transform: capitalize;
+    font-size: 14px;
+}
+
+.chart-track {
+    height: 22px;
+    background: #263449;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+
+.chart-value {
+    text-align: right;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+
+    .analytics-grid,
+    .analytics-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.dashboard-nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.dashboard-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.dashboard-nav a:hover {
+    color: var(--green);
+}
